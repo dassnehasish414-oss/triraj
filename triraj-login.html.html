@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102a50">
+<title>TRIRAJ SERVICES | Customer Portal</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap');
+:root{--navy:#102a50;--navy2:#071b35;--gold:#d69a32;--gold2:#f0c46b;--cream:#fbf4e6;--ink:#263449;--muted:#746653;--maroon:#762d35}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;color:var(--ink);font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 10% 10%,#fff9ec 0%,transparent 45%),linear-gradient(135deg,#f4e8d3,#fdf8ef 48%,#efe0c6);overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;pointer-events:none;opacity:.12;z-index:0;width:320px;height:320px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 13px,var(--gold) 14px 15px,transparent 16px 25px);}
+body:before{top:-150px;left:-150px}body:after{bottom:-150px;right:-150px}
+.page{min-height:100vh;display:grid;grid-template-columns:1.04fr .96fr;position:relative;z-index:1}
+.story{background:linear-gradient(150deg,var(--navy),#173a67 70%,#09213f);color:var(--cream);padding:clamp(28px,5vw,68px);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;min-height:100vh}
+.story:before{content:"";position:absolute;inset:20px;border:1px solid rgba(214,154,50,.38);border-radius:4px;pointer-events:none}
+.story:after{content:"✺";position:absolute;font-size:clamp(180px,28vw,380px);color:rgba(225,176,89,.065);right:-70px;bottom:-80px;animation:turn 90s linear infinite}
+.brand{display:flex;align-items:center;gap:15px;position:relative;z-index:2}
+.brand-emblem{width:64px;height:64px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold2);font-family:Georgia,serif;font-size:26px;position:relative;flex:none}
+.brand-emblem:before{content:"";position:absolute;inset:5px;border:1px dashed var(--gold);border-radius:50%}
+.brand h1{font:700 27px 'Cormorant Garamond',serif;letter-spacing:1.4px}.brand h1 span{color:var(--gold2)}.brand p{font-size:11px;letter-spacing:1.5px;color:#e3d4b6;margin-top:4px;text-transform:uppercase}
+.story-copy{position:relative;z-index:2;max-width:580px;margin:40px 0}
+.kicker{color:var(--gold2);font-size:12px;letter-spacing:3px;text-transform:uppercase;margin-bottom:16px}
+.story-copy h2{font:600 clamp(38px,5vw,66px)/.98 'Cormorant Garamond',serif;max-width:560px}
+.story-copy h2 em{font-style:normal;color:var(--gold2)}
+.story-copy p{color:#e0dfd8;line-height:1.7;margin-top:20px;max-width:420px;font-size:15px}
+.ornament{display:flex;align-items:center;gap:12px;margin:24px 0;color:var(--gold)}.ornament:before,.ornament:after{content:"";height:1px;background:linear-gradient(90deg,transparent,var(--gold));flex:1}.ornament:after{transform:rotate(180deg)}
+.benefits{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative;z-index:2}
+.benefit{border:1px solid rgba(222,180,102,.3);border-radius:40px;padding:11px 14px;display:flex;align-items:center;gap:10px;font-size:12px;color:#f1e5ce;background:rgba(255,255,255,.035)}
+.benefit b{color:var(--gold2);font-size:17px;font-weight:500}
+.story-footer{position:relative;z-index:2;color:#d7c7a9;font-size:11px;letter-spacing:.7px;margin-top:32px}
+.login-side{display:flex;align-items:center;justify-content:center;padding:clamp(20px,4vw,54px);min-height:100vh;position:relative}
+.card{width:min(100%,440px);background:rgba(255,252,246,.92);border:1px solid #d6b777;border-radius:18px;padding:clamp(24px,4vw,42px);box-shadow:0 22px 70px rgba(42,31,17,.14);position:relative;animation:card-in .8s cubic-bezier(.2,.7,.2,1) both;backdrop-filter:blur(6px)}
+.card:before{content:"";position:absolute;inset:8px;border:1px solid rgba(191,139,50,.24);border-radius:12px;pointer-events:none}
+.card-head{text-align:center;position:relative}.small-mandala{color:var(--gold);font-size:24px;animation:turn 30s linear infinite;display:inline-block}.card-head h2{font:700 34px 'Cormorant Garamond',serif;color:var(--navy);margin:6px 0}.card-head p{font-size:13px;color:var(--muted);margin-bottom:24px}
+.mode-switch{display:flex;background:#eee3d0;padding:4px;border-radius:40px;margin-bottom:24px;position:relative}.mode-switch button{flex:1;border:0;background:transparent;padding:11px;border-radius:40px;color:#6c5b43;font:600 13px 'DM Sans',sans-serif;cursor:pointer;transition:.25s}.mode-switch button.active{background:var(--navy);color:#fff;box-shadow:0 4px 12px #102a5030}
+.form{position:relative}.field{margin:15px 0}.field label{display:block;font-size:12px;font-weight:600;color:#66533a;margin:0 0 7px 3px}.field input{width:100%;padding:14px 15px;border:1px solid #d9c7a8;border-radius:10px;background:#fffdf9;color:var(--ink);font:14px 'DM Sans',sans-serif;outline:none;transition:border .2s,box-shadow .2s}.field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d69a3220}.password-wrap{position:relative}.password-wrap input{padding-right:68px}.show-btn{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#836735;font-size:11px;font-weight:700;cursor:pointer;padding:7px}
+.form-options{display:flex;justify-content:flex-end;margin:5px 0 18px}.text-btn{border:0;background:none;color:#91621d;font-size:12px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.submit{width:100%;border:0;border-radius:10px;padding:14px;background:linear-gradient(100deg,#bd7d1c,var(--gold2));color:#102a50;font:700 14px 'DM Sans',sans-serif;letter-spacing:.3px;cursor:pointer;box-shadow:0 8px 20px #bd7d1c30;transition:transform .2s,box-shadow .2s}.submit:hover{transform:translateY(-2px);box-shadow:0 12px 24px #bd7d1c40}.submit:disabled{opacity:.65;cursor:wait;transform:none}
+.message{min-height:20px;text-align:center;font-size:12px;margin-top:12px;color:var(--maroon);line-height:1.5}.message.success{color:#286343}.note{text-align:center;color:#84745c;font-size:11px;line-height:1.6;margin-top:20px}.note strong{color:#69502c}
+.form[hidden]{display:none}.switch-line{text-align:center;font-size:12px;color:#75634b;margin-top:18px}.switch-line button{margin-left:4px}
+@keyframes card-in{from{opacity:0;transform:translateY(20px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes turn{to{transform:rotate(360deg)}}
+@media(max-width:850px){.page{grid-template-columns:1fr}.story{min-height:auto;padding:28px 24px 30px}.story:before{inset:12px}.story-copy{margin:30px 0 24px}.story-copy h2{font-size:clamp(38px,10vw,58px)}.benefits{gap:8px}.benefit{padding:9px;font-size:11px}.story-footer{margin-top:20px}.login-side{min-height:auto;padding:28px 16px 42px}}
+@media(max-width:420px){.brand-emblem{width:54px;height:54px;font-size:22px}.brand h1{font-size:23px}.brand p{font-size:9px;letter-spacing:1px}.benefits{grid-template-columns:1fr}.card{padding:25px 21px}.card-head h2{font-size:30px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="page">
+  <section class="story" aria-label="TRIRAJ Services introduction">
+    <header class="brand"><div class="brand-emblem" aria-hidden="true">TR</div><div><h1>TRIRAJ <span>SERVICES</span></h1><p>Financial &amp; Insurance Service Partner</p></div></header>
+    <div class="story-copy"><div class="kicker">✦ A tradition of trust ✦</div><h2>Secure your today.<br><em>Build your tomorrow.</em></h2><p>Welcome to your customer portal. A simpler way to connect with trusted financial, loan and insurance services.</p><div class="ornament">❖</div></div>
+    <div class="benefits"><div class="benefit"><b>✥</b> Reliable customer support</div><div class="benefit"><b>❋</b> Easy &amp; convenient service</div><div class="benefit"><b>⌘</b> Online &amp; offline assistance</div><div class="benefit"><b>✧</b> Customer-friendly support</div></div>
+    <div class="story-footer">TRIRAJ SERVICES · YOUR TRUSTED SERVICE PARTNER</div>
+  </section>
+  <main class="login-side"><section class="card">
+    <div class="card-head"><span class="small-mandala" aria-hidden="true">✺</span><h2 id="form-title">Welcome Back</h2><p id="form-subtitle">Sign in to continue to your portal</p></div>
+    <div class="mode-switch" role="tablist"><button type="button" class="active" id="login-tab" role="tab" aria-selected="true">Sign In</button><button type="button" id="register-tab" role="tab" aria-selected="false">Create Account</button></div>
+    <form id="login-form" class="form">
+      <div class="field"><label for="login-email">Email address</label><input id="login-email" type="email" placeholder="you@example.com" autocomplete="email" required></div>
+      <div class="field"><label for="login-password">Password</label><div class="password-wrap"><input id="login-password" type="password" placeholder="Enter your password" autocomplete="current-password" required><button type="button" class="show-btn" data-toggle="login-password">SHOW</button></div></div>
+      <div class="form-options"><button class="text-btn" type="button" id="forgot-btn">Forgot password?</button></div>
+      <button class="submit" type="submit">Sign In <span aria-hidden="true">→</span></button><p class="message" id="login-message" role="status"></p>
+    </form>
+    <form id="register-form" class="form" hidden>
+      <div class="field"><label for="register-name">Full name</label><input id="register-name" type="text" placeholder="Your full name" autocomplete="name" required></div>
+      <div class="field"><label for="register-email">Email address</label><input id="register-email" type="email" placeholder="you@example.com" autocomplete="email" required></div>
+      <div class="field"><label for="register-password">Create password</label><div class="password-wrap"><input id="register-password" type="password" placeholder="At least 6 characters" autocomplete="new-password" minlength="6" required><button type="button" class="show-btn" data-toggle="register-password">SHOW</button></div></div>
+      <button class="submit" type="submit">Create Account <span aria-hidden="true">→</span></button><p class="message" id="register-message" role="status"></p>
+    </form>
+    <p class="note">By continuing, you agree to use this portal responsibly.<br><strong>Never share your password or OTP with anyone.</strong></p>
+  </section></main>
+</div>
+<script type="module">
+// Firebase Authentication setup: paste your Firebase web config values below.
+// Without valid config, this page stays in UI-demo mode and will not create/login accounts.
+const firebaseConfig = {
+  apiKey: "AIzaSyAFiOYaT_hlhfziJ5UPyP4aWHPbNTkmf9s",
+  authDomain: "triraj-services1.firebaseapp.com",
+  projectId: "triraj-services1",
+  storageBucket: "triraj-services1.firebasestorage.app",
+  messagingSenderId: "302045949995",
+  appId: "1:302045949995:web:f069e967fd094b867c3a6e",
+  measurementId: "G-5NJRZQCXBP"
+};
+
+let auth = null, firebaseReady = false;
+const configReady = Object.values(firebaseConfig).every(v => v && !String(v).startsWith("YOUR_"));
+if (configReady) {
+  try {
+    const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
+    const { getAuth } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");
+    auth = getAuth(initializeApp(firebaseConfig)); firebaseReady = true;
+  } catch (e) { console.error("Firebase setup failed:", e); }
+}
+const $ = id => document.getElementById(id);
+const loginForm=$('login-form'), registerForm=$('register-form'), loginTab=$('login-tab'), registerTab=$('register-tab');
+function showMode(mode){const isLogin=mode==='login';loginForm.hidden=!isLogin;registerForm.hidden=isLogin;loginTab.classList.toggle('active',isLogin);registerTab.classList.toggle('active',!isLogin);loginTab.setAttribute('aria-selected',String(isLogin));registerTab.setAttribute('aria-selected',String(!isLogin));$('form-title').textContent=isLogin?'Welcome Back':'Create Your Account';$('form-subtitle').textContent=isLogin?'Sign in to continue to your portal':'Join TRIRAJ SERVICES customer portal';$('login-message').textContent='';$('register-message').textContent='';}
+loginTab.addEventListener('click',()=>showMode('login'));registerTab.addEventListener('click',()=>showMode('register'));
+document.querySelectorAll('[data-toggle]').forEach(btn=>btn.addEventListener('click',()=>{const input=$(btn.dataset.toggle);const visible=input.type==='password';input.type=visible?'text':'password';btn.textContent=visible?'HIDE':'SHOW';}));
+function message(id,text,success=false){const el=$(id);el.textContent=text;el.classList.toggle('success',success)}
+function friendlyError(error){const codes={'auth/invalid-credential':'Email or password is incorrect.','auth/user-not-found':'No account found with this email.','auth/wrong-password':'Incorrect password.','auth/email-already-in-use':'This email already has an account.','auth/weak-password':'Please choose a stronger password.','auth/invalid-email':'Please enter a valid email address.','auth/too-many-requests':'Too many attempts. Please try again later.'};return codes[error.code]||'Could not complete that request. Please check your details and try again.'}
+loginForm.addEventListener('submit',async e=>{e.preventDefault();if(!firebaseReady){message('login-message','Firebase is not connected yet. Add your Firebase config to this file first.');return;}const btn=loginForm.querySelector('.submit');btn.disabled=true;btn.textContent='Signing in…';try{const {signInWithEmailAndPassword}=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js');await signInWithEmailAndPassword(auth,$('login-email').value.trim(),$('login-password').value);message('login-message','Signed in successfully. Redirecting…',true);setTimeout(()=>location.href='dashboard.html',700);}catch(err){message('login-message',friendlyError(err));}finally{btn.disabled=false;btn.innerHTML='Sign In <span aria-hidden="true">→</span>';}});
+registerForm.addEventListener('submit',async e=>{e.preventDefault();if(!firebaseReady){message('register-message','Firebase is not connected yet. Add your Firebase config to this file first.');return;}const btn=registerForm.querySelector('.submit');btn.disabled=true;btn.textContent='Creating account…';try{const {createUserWithEmailAndPassword,updateProfile}=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js');const cred=await createUserWithEmailAndPassword(auth,$('register-email').value.trim(),$('register-password').value);await updateProfile(cred.user,{displayName:$('register-name').value.trim()});message('register-message','Account created! You can now sign in.',true);registerForm.reset();showMode('login');message('login-message','Account created successfully. Please sign in.',true);}catch(err){message('register-message',friendlyError(err));}finally{btn.disabled=false;btn.innerHTML='Create Account <span aria-hidden="true">→</span>';}});
+$('forgot-btn').addEventListener('click',async()=>{const email=$('login-email').value.trim();if(!email){message('login-message','Enter your email first, then click Forgot password.');return;}if(!firebaseReady){message('login-message','Firebase is not connected yet. Add your Firebase config first.');return;}try{const {sendPasswordResetEmail}=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js');await sendPasswordResetEmail(auth,email);message('login-message','Password reset email sent. Check your inbox.',true);}catch(err){message('login-message',friendlyError(err));}});
+</script>
+</body>
+</html>
